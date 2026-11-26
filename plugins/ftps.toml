@@ -1,0 +1,69 @@
+# Official plugin: built by public-commander release CI (commander-plugins-<v>-<target>.zip
+# holds every official plugin). sha256/size are placeholders until `regindex fill`.
+id = "ftps"
+name = "FTPS (explicit TLS)"
+description = "FTP over explicit TLS (installs the ftp plugin's library with it)."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.16"
+abi = 1
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-pc-windows-msvc.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-aarch64-pc-windows-msvc.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-unknown-linux-gnu.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-aarch64-apple-darwin.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-apple-darwin.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[[versions]]
+version = "0.2.0"
+min_host = "0.0.16"
+abi = 1
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-pc-windows-msvc.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-pc-windows-msvc.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-unknown-linux-gnu.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-apple-darwin.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-apple-darwin.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+size = 1
