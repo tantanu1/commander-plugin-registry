@@ -9,8 +9,9 @@ index that Commander reads in Options > Plugins > Browse registry. No server: CI
 
 Commander verifies the signature with the public key built into the app before it shows anything.
 The official plugins' source code is at [tantanu1/commander-plugins](https://github.com/tantanu1/commander-plugins)
-(MIT); their binaries are built by the Commander release CI
-([releases](https://github.com/tantanu1/public-commander/releases)).
+(MIT); their binaries are built by that repo's release CI
+([releases](https://github.com/tantanu1/commander-plugins/releases): one zip per plugin per target,
+which is what the registry urls point at).
 
 ```
 plugins/<id>.toml              one file per plugin (schema below)
@@ -73,7 +74,7 @@ description = "..."
 author = "..."
 homepage = "https://..."     # optional, https only
 license = "MIT"
-official = true              # only with urls under https://github.com/tantanu1/public-commander/releases/
+official = true              # only with urls under https://github.com/tantanu1/commander-plugins/releases/download/
                              # false = community: Commander warns and asks once more
 
 [[versions]]
@@ -102,9 +103,13 @@ the chosen id (plus the plugin whose library it uses, e.g. ftps -> ftp).
 - **Add / update a plugin:** PR editing `plugins/<id>.toml` (new `[[versions]]` entry, highest
   version wins). CI `validate` downloads every target and checks size, sha256 and the zip.
   A changed release asset fails CI and fails the install in Commander (sha256 is pinned).
-- **Official plugin updates:** when public-commander ships changed plugin binaries, bump the
-  plugin's `version` in its `plugin.toml` (Commander repo), then add a `[[versions]]` entry here
-  pointing at the new release's zip and run `regindex fill`.
+- **Official plugin updates:** a plugin code change bumps the plugin's `version` in its
+  `plugin.toml` (Commander repo); the next commander-plugins release (tag `vX.Y.Z` = Commander
+  version) builds `<id>-<version>-<target>.zip`. Add a `[[versions]]` entry here pointing at those
+  zips (`https://github.com/tantanu1/commander-plugins/releases/download/vX.Y.Z/<id>-<version>-<target>.zip`)
+  and run `regindex fill`. Every url must be a zip with ONLY that plugin (plus the plugin holding
+  its library: ftps -> ftp); `regindex check` refuses bundles like `commander-plugins-*.zip`.
+  `vars.COMMANDER_REF` must be a Commander tag whose regindex knows this url prefix (v0.0.33+).
 - **Yank:** set `yanked = true` on the version; the next index stops offering it.
 - **Key rotation:** `regindex keygen` a new key; ship its public key in the free `KEYS` slot in a
   Commander release; once users have that release, swap `REGISTRY_SIGNING_KEY` (and

@@ -1,5 +1,4 @@
-# Official plugin: built by public-commander release CI (commander-plugins-<v>-<target>.zip
-# holds every official plugin). sha256/size are placeholders until `regindex fill`.
+# sha256/size written by regindex fill
 id = "vmware-vms-disk"
 name = "VMware VMs"
 description = "Browse and edit the files of running VMware Workstation / Player / Fusion VMs (VMware Tools; VIX or vmrun)."
@@ -9,61 +8,32 @@ license = "MIT"
 official = true
 
 [[versions]]
-version = "0.1.0"
-min_host = "0.0.29"
-abi = 1
-
-[versions.targets.windows-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.29/commander-plugins-0.0.29-x86_64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.windows-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.29/commander-plugins-0.0.29-aarch64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.linux-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.29/commander-plugins-0.0.29-x86_64-unknown-linux-gnu.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.macos-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.29/commander-plugins-0.0.29-aarch64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.macos-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.29/commander-plugins-0.0.29-x86_64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[[versions]]
 version = "0.2.0"
 min_host = "0.0.29"
 abi = 1
-
-[versions.targets.windows-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.windows-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+yanked = false
 
 [versions.targets.linux-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-unknown-linux-gnu.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/vmware-vms-disk-0.2.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "862b3e604e94fff96b5e5d79bd69540aaadcac9b29df29211c4126b2dd86cf7d"
+size = 467417
 
 [versions.targets.macos-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/vmware-vms-disk-0.2.0-aarch64-apple-darwin.zip"
+sha256 = "8ab3293eeb95133c19f2aaf7a2e2303216b2690a5c67dc1db3cb68acfffac9d1"
+size = 419525
 
 [versions.targets.macos-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/vmware-vms-disk-0.2.0-x86_64-apple-darwin.zip"
+sha256 = "128963404f86abdda2bdee4a608d9b7bd554696bf7c35d60272b9a0c46c0913e"
+size = 449752
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/vmware-vms-disk-0.2.0-aarch64-pc-windows-msvc.zip"
+sha256 = "55160d0fe7f7351d20adacd677926384d91688224e9caafa2ba008a4d6269d4b"
+size = 403665
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/vmware-vms-disk-0.2.0-x86_64-pc-windows-msvc.zip"
+sha256 = "2cc9cfb3c0ed0fe3befb9071fa5946926577f3f9f77474f1a0e39a712cd1c721"
+size = 427928

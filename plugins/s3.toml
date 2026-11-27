@@ -1,5 +1,4 @@
-# Official plugin: built by public-commander release CI (commander-plugins-<v>-<target>.zip
-# holds every official plugin). sha256/size are placeholders until `regindex fill`.
+# sha256/size written by regindex fill
 id = "s3"
 name = "Amazon S3 / S3-compatible"
 description = "Browse S3 buckets (AWS, MinIO, R2, ...) as a drive: s3://bucket/path."
@@ -9,61 +8,32 @@ license = "MIT"
 official = true
 
 [[versions]]
-version = "0.1.0"
-min_host = "0.0.16"
-abi = 1
-
-[versions.targets.windows-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.windows-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-aarch64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.linux-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-unknown-linux-gnu.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.macos-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-aarch64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.macos-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[[versions]]
 version = "0.2.0"
 min_host = "0.0.16"
 abi = 1
-
-[versions.targets.windows-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.windows-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+yanked = false
 
 [versions.targets.linux-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-unknown-linux-gnu.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/s3-0.2.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "2576a88461fa3343712a9eb523b03bb65871670d5bcc47573f09a3a1fb0e6cd1"
+size = 1344060
 
 [versions.targets.macos-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/s3-0.2.0-aarch64-apple-darwin.zip"
+sha256 = "24569378750d8f957f1752f2bb627930aab33e8005e2aa5d65720b74ef4e97e5"
+size = 1191440
 
 [versions.targets.macos-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/s3-0.2.0-x86_64-apple-darwin.zip"
+sha256 = "e5ca02ca9c4fbdefde1e6eb738fbdaad37d20ef5330ca25acee7c65dc897c11d"
+size = 1281642
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/s3-0.2.0-aarch64-pc-windows-msvc.zip"
+sha256 = "52cd21c9632ade9dc4595fa279da08323a3438308eeecd6dc275253cfcfefb3b"
+size = 1180903
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/s3-0.2.0-x86_64-pc-windows-msvc.zip"
+sha256 = "89a434fe11367b9895fdb9d46820055c2378de6d7a4663ac7202e6232db77e0e"
+size = 1254431

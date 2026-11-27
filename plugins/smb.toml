@@ -1,5 +1,4 @@
-# Official plugin: built by public-commander release CI (commander-plugins-<v>-<target>.zip
-# holds every official plugin). sha256/size are placeholders until `regindex fill`.
+# sha256/size written by regindex fill
 id = "smb"
 name = "SMB"
 description = "SMB 2/3 client (Windows shares, Samba, NAS) for Linux, macOS and Windows."
@@ -9,61 +8,32 @@ license = "MIT"
 official = true
 
 [[versions]]
-version = "0.1.0"
-min_host = "0.0.21"
-abi = 1
-
-[versions.targets.windows-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.21/commander-plugins-0.0.21-x86_64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.windows-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.21/commander-plugins-0.0.21-aarch64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.linux-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.21/commander-plugins-0.0.21-x86_64-unknown-linux-gnu.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.macos-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.21/commander-plugins-0.0.21-aarch64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.macos-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.21/commander-plugins-0.0.21-x86_64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[[versions]]
 version = "0.1.1"
 min_host = "0.0.21"
 abi = 1
-
-[versions.targets.windows-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.windows-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+yanked = false
 
 [versions.targets.linux-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-unknown-linux-gnu.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/smb-0.1.1-x86_64-unknown-linux-gnu.zip"
+sha256 = "97062268c2b0c25d5bd7b58fa8a027d20f98b305dc3014ce231d4f3098201828"
+size = 988637
 
 [versions.targets.macos-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/smb-0.1.1-aarch64-apple-darwin.zip"
+sha256 = "b2add8499a710343ce518c58afdb0a8f77d4537356087bd1e31a9fd298290a2c"
+size = 880698
 
 [versions.targets.macos-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/smb-0.1.1-x86_64-apple-darwin.zip"
+sha256 = "00f66298005feec3aa1316f8e3e9b7332c42040e4b8c2eb6dda53287f0e7ca1d"
+size = 972959
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/smb-0.1.1-aarch64-pc-windows-msvc.zip"
+sha256 = "89554ae7f54fa2bff8357219683799682d90523853b3e716b9edacbf0baa9276"
+size = 933585
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/smb-0.1.1-x86_64-pc-windows-msvc.zip"
+sha256 = "725bb34d8bae153211ef267e840d943dc2fb99beae281da6a56c144ceb42c367"
+size = 991173

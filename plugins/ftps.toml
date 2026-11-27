@@ -1,5 +1,4 @@
-# Official plugin: built by public-commander release CI (commander-plugins-<v>-<target>.zip
-# holds every official plugin). sha256/size are placeholders until `regindex fill`.
+# sha256/size written by regindex fill
 id = "ftps"
 name = "FTPS (explicit TLS)"
 description = "FTP over explicit TLS (installs the ftp plugin's library with it)."
@@ -9,61 +8,32 @@ license = "MIT"
 official = true
 
 [[versions]]
-version = "0.1.0"
-min_host = "0.0.16"
-abi = 1
-
-[versions.targets.windows-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.windows-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-aarch64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.linux-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-unknown-linux-gnu.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.macos-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-aarch64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.macos-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.16/commander-plugins-0.0.16-x86_64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[[versions]]
 version = "0.2.0"
 min_host = "0.0.16"
 abi = 1
-
-[versions.targets.windows-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
-
-[versions.targets.windows-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-pc-windows-msvc.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+yanked = false
 
 [versions.targets.linux-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-unknown-linux-gnu.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/ftps-0.2.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "df4a6a65265ba1d517e3ffd5a26904f0003083211d5b96ff4f14a0cd6744a8b3"
+size = 1704758
 
 [versions.targets.macos-aarch64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-aarch64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/ftps-0.2.0-aarch64-apple-darwin.zip"
+sha256 = "73ff8f0d3163a570f8b600c47c6118b8bfaff64f0fb982479e47ec196df3e767"
+size = 1487725
 
 [versions.targets.macos-x86_64]
-url = "https://github.com/tantanu1/public-commander/releases/download/v0.0.32/commander-plugins-0.0.32-x86_64-apple-darwin.zip"
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
-size = 1
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/ftps-0.2.0-x86_64-apple-darwin.zip"
+sha256 = "9df4d07fdb5112c0a2ca965ffe431f100bab7a2ffad8626a2ed3e0a402d666fc"
+size = 1619746
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/ftps-0.2.0-aarch64-pc-windows-msvc.zip"
+sha256 = "ea42f2764dad7199c028deaf7f5aff20d659ef17d5650ca46cf3d20313eefa5f"
+size = 1449197
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/ftps-0.2.0-x86_64-pc-windows-msvc.zip"
+sha256 = "63013fac89f0831f797aaddfcc53f01e3ea7e0355cad907c7ef650b7ae934930"
+size = 1570477
