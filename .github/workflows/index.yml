@@ -84,7 +84,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable (branch head)
       - run: cargo build --locked --release --manifest-path commander/tools/regindex/Cargo.toml
-      - name: check (downloads + sha256 again: main may have changed since the PR ran)
+      - name: "check (downloads + sha256 again: main may have changed since the PR ran)"
         run: commander/tools/regindex/target/release/regindex check --plugins plugins
       - name: build + sign
         env:
