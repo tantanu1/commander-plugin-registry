@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "adb"
+name = "Android (ADB)"
+description = "Browse and edit the files on connected Android devices through adb."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/adb-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "a428006d77c5d936ec22aa7144fc3326a8bd706742eb4e69dd5d9359604185c4"
+size = 247334
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/adb-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "64ab86faf6d4d28045344174c58521dd49a0efe184e36bcbbdb8ae40c8827b61"
+size = 225877
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/adb-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "85733656dc3d76560daf520f0c81ceddbaefe7cb4067d58c92c36172f660934d"
+size = 238426
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/adb-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "844517ac83b00bf139f4ad457d6b606738a46bf75f55b1257c17edb62a667e8c"
+size = 182336
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/adb-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "dca35a7d6c4cccead3d8afd7ffacb8f2e6471b09b01bdb0bc943b1fecccf8a88"
+size = 191063

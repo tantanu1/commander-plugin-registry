@@ -37,3 +37,34 @@ size = 1449197
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.33/ftps-0.2.0-x86_64-pc-windows-msvc.zip"
 sha256 = "63013fac89f0831f797aaddfcc53f01e3ea7e0355cad907c7ef650b7ae934930"
 size = 1570477
+
+[[versions]]
+version = "0.2.1"
+min_host = "0.0.16"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/ftps-0.2.1-x86_64-unknown-linux-gnu.zip"
+sha256 = "77f45b445b57a8434677db42bcc423ca5c7f8546c8cf3cfa8bfc37bc994ca033"
+size = 1705950
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/ftps-0.2.1-aarch64-apple-darwin.zip"
+sha256 = "a14db7ded838a133acd2f9ec877f9462ae0ed38d490be6050c6d772ff91c2ae7"
+size = 1488608
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/ftps-0.2.1-x86_64-apple-darwin.zip"
+sha256 = "50f87adb2b6a4e7d75055dafe6da41c8e313ab9b05c717359097f0e6f9a7babb"
+size = 1619898
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/ftps-0.2.1-aarch64-pc-windows-msvc.zip"
+sha256 = "36ae643181390047aed1aa457dc93bd342257a9c6f76e32481d12b98bda89c0d"
+size = 1450203
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/ftps-0.2.1-x86_64-pc-windows-msvc.zip"
+sha256 = "596863d1e89eb94defe137c80d88498abf731b0f2fd03c2dd292bea1fa68d764"
+size = 1571618

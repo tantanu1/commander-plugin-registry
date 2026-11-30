@@ -1,0 +1,24 @@
+# sha256/size written by regindex fill
+id = "wsl"
+name = "WSL"
+description = "Browse and edit the files of your WSL Linux distros like a local folder (Windows only)."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/wsl-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "98fcd42b5541c39eb1cc63f2f97770c774935821f1d497b78bbacacc03a444cb"
+size = 168926
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/wsl-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "145ab2cd7f2349bff8ebcac148da3337613dc7946a61c26a1e760e716ea02b24"
+size = 176038

@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "docker"
+name = "Docker containers"
+description = "Browse and edit the files inside running Docker containers (docker exec), no volume or copy needed."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/docker-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "497b72698fbf3682576cdff151061bacea2dd126ecdc2d6ea51ac864022cdbef"
+size = 245352
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/docker-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "fe8f03e8f158d108305dab6a2c6c565da058bb785bf47f1057386ddd8df8a61f"
+size = 223399
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/docker-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "2e8d2672ea609f68179cd6a4d36fac50eef48f67512cc54eb323110b0ccf5343"
+size = 235594
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/docker-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "b3dd705eac8ed97490d8dcedc31640d09358d40de0e2c6c0be58820bf75d1b2f"
+size = 177089
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/docker-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "5304b85276a0884c1961d12cbca61a0f5e9b15e0df60dc97755af3aac19f15ae"
+size = 185639

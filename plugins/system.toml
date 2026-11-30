@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "system"
+name = "System (processes, services, programs)"
+description = "Processes, services and installed programs as folders: view reports, F8 terminates a process or runs an uninstaller."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/system-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "fdaf9947759f8ddc664b894dc964f3e76aa224db4f5e4326b182f113dce93fe9"
+size = 230947
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/system-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "60f2deb0cc8d209b1b078b4aa5473f8efd0d7cf4bdb40ddd79a1f49735668e07"
+size = 209777
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/system-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "41e1c80041063693229a3343c774cd090eb806903b9961bee8dbf9fffdbd37ef"
+size = 223179
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/system-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "11c8f55117040ebb3deb34edb75b6a7b92fc2b0f2af78e46b2761315fe2f36b9"
+size = 165383
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/system-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "4b23f900c88b7bc7118abcac6adc7b9b74b43670c0b0aa04f6f91d368adb69fd"
+size = 172382
