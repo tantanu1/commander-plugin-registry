@@ -17,6 +17,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # sync.yml: after it pushed new plugin versions (a GITHUB_TOKEN push starts no workflow).
+  workflow_call:
+    inputs:
+      ref:
+        description: "ref to publish (sync.yml passes main)"
+        required: true
+        type: string
+    secrets:
+      SOURCE_TOKEN:
+        required: true
 
 permissions:
   contents: read
@@ -47,7 +57,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable (branch head)
       - name: build regindex
-        run: cargo build --locked --release --manifest-path commander/tools/regindex/Cargo.toml
+        run: cargo build --quiet --locked --release --manifest-path commander/tools/regindex/Cargo.toml
       # Schema (no unknown keys, file name = id, https urls, sha256, sizes), then every target
       # is downloaded: size + sha256 must match, and the zip must hold <id>/plugin.toml with the
       # same id, version and abi plus the library for that target.
@@ -74,6 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: ${{ inputs.ref }} # empty (push, dispatch): the triggering commit
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -83,12 +94,13 @@ jobs:
           path: commander
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable (branch head)
-      - run: cargo build --locked --release --manifest-path commander/tools/regindex/Cargo.toml
+      - run: cargo build --quiet --locked --release --manifest-path commander/tools/regindex/Cargo.toml
       - name: "check (downloads + sha256 again: main may have changed since the PR ran)"
         run: commander/tools/regindex/target/release/regindex check --plugins plugins
       - name: build + sign
         env:
           KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
+          PUB: ${{ vars.REGISTRY_PUBLIC_KEY }}
         run: |
           set -euo pipefail
           umask 077
@@ -97,7 +109,7 @@ jobs:
           trap 'rm -f "$key"' EXIT
           r=commander/tools/regindex/target/release/regindex
           $r build --plugins plugins --out site --key "$key"
-          $r verify --dir site --pub "${{ vars.REGISTRY_PUBLIC_KEY }}"
+          $r verify --dir site --pub "$PUB"
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

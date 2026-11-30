@@ -27,8 +27,10 @@ zip. Only the owner merges. Community plugins are shown with a "not reviewed" wa
 
 Nothing here holds a key yet; do these steps yourself (never let anyone else generate the key).
 
-1. **Repo.** Create `tantanu1/commander-plugin-registry` (public) from this folder. Ruleset on
-   `main`: PR required, owner-only merges (bypass list = you), no force push, no deletion.
+1. **Repo.** Create `tantanu1/commander-plugin-registry` (public) from this folder.
+   Ruleset on `main`: no force push, no deletion. **No "require a pull request" rule**: the
+   `sync` workflow pushes its commits straight to `main` (github-actions bot); the protected
+   `publish` environment (your approval) is the gate before anything reaches users.
 2. **Key pair**, on your own machine, from the Commander repo:
    ```
    cargo run --manifest-path tools/regindex/Cargo.toml -- keygen --out <private folder>
@@ -98,6 +100,41 @@ Browse registry shows it when a row is clicked, and the install saves it as
 One zip may hold several plugins (the official zip holds all of them); Commander installs only
 the chosen id (plus the plugin whose library it uses, e.g. ftps -> ftp).
 
+## Automation: new plugin releases are synced (`.github/workflows/sync.yml`)
+
+Every hour (or Actions > sync > Run workflow, optional tag) the `sync` workflow reads the latest
+[commander-plugins release](https://github.com/tantanu1/commander-plugins/releases) and runs
+`regindex sync`:
+
+- each `<id>-<version>-<target>.zip` whose version is not listed yet is downloaded and checked
+  (one plugin, id/version/abi, library, size + digest as GitHub reports them); a `[[versions]]`
+  entry with its url/sha256/size per target is appended to `plugins/<id>.toml`;
+- `min_host` of a new version: `min_host` in the zip's plugin.toml if set, else the newest listed
+  version's, else (new plugin) the release's Commander version. Raise it by hand if a plugin
+  update needs a newer Commander;
+- existing versions are never changed (installs pin their sha256); nothing new = no commit;
+- **new plugin ids** are listed as official, so the hourly run refuses them (the run fails and
+  names them). Review, then Actions > sync > Run workflow with `allow_new` ticked: it creates
+  `plugins/<id>.toml` (name from its plugin.toml, description = first paragraph of its README,
+  author Commander, MIT, official) and `plugins/<id>.md` (its README).
+
+It commits to `main` (github-actions bot) and then runs the `publish` job of `index.yml`, which
+waits for your approval as always. The commit job's run summary shows what changed (new plugins
+marked **NEW PLUGIN (official=true)**): read it before approving. The publish job publishes
+`main`, so an older pending run never deploys over a newer state.
+
+- Several syncs (or pushes) waiting for approval queue up behind each other; approving the newest
+  is enough, older ones may be cancelled or rejected.
+- The hourly run only looks at the **latest** release. For an older tag, run it by hand with that
+  tag.
+- Plugin files it touches are rewritten by regindex (comments dropped, like `fill`).
+- `vars.COMMANDER_REF` must be a Commander tag whose regindex has `sync` (v0.0.38+).
+
+Instant sync (optional): give the commander-plugins repo a secret `REGISTRY_SYNC_TOKEN`
+(fine-grained token, this repo only, *Actions: read and write*, nothing else); its release
+workflow then starts this repo's `sync` for the new tag right after publishing. Without it the
+hourly run picks the release up.
+
 ## Managing
 
 - **Add / update a plugin:** PR editing `plugins/<id>.toml` (new `[[versions]]` entry, highest
@@ -105,7 +142,7 @@ the chosen id (plus the plugin whose library it uses, e.g. ftps -> ftp).
   A changed release asset fails CI and fails the install in Commander (sha256 is pinned).
 - **Official plugin updates:** a plugin code change bumps the plugin's `version` in its
   `plugin.toml` (Commander repo); the next commander-plugins release (tag `vX.Y.Z` = Commander
-  version) builds `<id>-<version>-<target>.zip`. Add a `[[versions]]` entry here pointing at those
+  version) builds `<id>-<version>-<target>.zip`. `sync` adds the `[[versions]]` entry (see Automation); by hand: add one pointing at those
   zips (`https://github.com/tantanu1/commander-plugins/releases/download/vX.Y.Z/<id>-<version>-<target>.zip`)
   and run `regindex fill`. Every url must be a zip with ONLY that plugin (plus the plugin holding
   its library: ftps -> ftp); `regindex check` refuses bundles like `commander-plugins-*.zip`.

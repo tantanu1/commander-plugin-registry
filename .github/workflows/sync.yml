@@ -1,0 +1,212 @@
+# commander-plugin-registry: add the new plugin versions (and new plugins) of a
+# tantanu1/commander-plugins release to plugins/, commit them to main, then publish the index
+# (index.yml publish job: protected `publish` environment, owner approval as always).
+# Source of truth: registry-template/.github/workflows/sync.yml in the (private) Commander repo.
+#
+# Triggers:
+#   schedule            hourly: picks up the LATEST commander-plugins release only
+#   workflow_dispatch   Actions > sync > Run workflow (optional tag, e.g. v0.0.38; allow_new);
+#                       the plugins repo's release workflow dispatches it (tag) right after
+#                       publishing if it has a REGISTRY_SYNC_TOKEN secret (optional)
+# A new plugin id (listed as official) is refused unless a manual run sets allow_new.
+# Needs (same as index.yml): secret SOURCE_TOKEN, vars.COMMANDER_REF = a Commander tag whose
+# tools/regindex has `sync` (v0.0.38+).
+#
+# Security: no pull_request or repository_dispatch triggers; inputs reach shells only via env
+# and are validated; the job that builds/runs regindex has read-only contents; only the
+# `commit` job (which runs no downloaded or built code: git apply of a patch limited to new or
+# changed regular plugins/*.toml|md files) can push; every action is pinned to a full commit
+# SHA. Commits made with GITHUB_TOKEN trigger no workflow, so the publish is chained here
+# (index.yml via workflow_call, publishing main).
+name: sync
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "commander-plugins release tag (vX.Y.Z); empty = latest"
+        required: false
+        type: string
+      allow_new:
+        description: "also add NEW plugin ids (listed as official): review them first"
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+env:
+  PLUGINS_REPO: tantanu1/commander-plugins
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.run.outputs.changed }}
+    steps:
+      - name: registry plugin files (data)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          path: registry
+          persist-credentials: false
+      - name: release tag and assets
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag=${WANT:-$(gh release view --repo "$PLUGINS_REPO" --json tagName --jq .tagName)}
+          if ! [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::tag must be vX.Y.Z, not '$tag'"; exit 1; fi
+          if [ "$(gh release view "$tag" --repo "$PLUGINS_REPO" --json isDraft --jq .isDraft)" != false ]; then
+            echo "::error::$PLUGINS_REPO release $tag is a draft"; exit 1
+          fi
+          gh release view "$tag" --repo "$PLUGINS_REPO" --json assets \
+            --jq '.assets[] | "\(.name) \(.size) \(.digest // "")"' > "$RUNNER_TEMP/assets.txt"
+          # Cheap pre-check (regindex decides): is any <id>-<version>-<target>.zip not listed yet?
+          missing=false
+          while read -r name _; do
+            case $name in commander-plugins-*) continue ;; esac
+            [[ $name =~ ^([a-z0-9_-]+)-([0-9]+\.[0-9]+\.[0-9]+)-.+\.zip$ ]] || continue
+            id=${BASH_REMATCH[1]} ver=${BASH_REMATCH[2]}
+            if ! grep -qxF "version = \"$ver\"" "registry/plugins/$id.toml" 2>/dev/null; then
+              echo "new: $id $ver"
+              missing=true
+            fi
+          done < "$RUNNER_TEMP/assets.txt"
+          [ "$missing" = true ] || echo "$tag: every plugin version is listed already"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+      - name: tool source (trusted, pinned)
+        if: steps.release.outputs.missing == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: tantanu1/commander
+          ref: ${{ vars.COMMANDER_REF }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          path: commander
+          persist-credentials: false
+      - if: steps.release.outputs.missing == 'true'
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable (branch head)
+      - name: build regindex
+        if: steps.release.outputs.missing == 'true'
+        run: cargo build --quiet --locked --release --manifest-path commander/tools/regindex/Cargo.toml
+      # Downloads each new zip, checks it (one plugin, id/version/abi, library, GitHub's size
+      # and digest) and appends a [[versions]] entry; new plugins get <id>.toml + <id>.md
+      # (from the zip's README) only with allow_new. Existing versions are never changed.
+      - name: regindex sync
+        id: run
+        if: steps.release.outputs.missing == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          REF: ${{ vars.COMMANDER_REF }}
+          ALLOW_NEW: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_new }}
+        run: |
+          set -euo pipefail
+          r=commander/tools/regindex/target/release/regindex
+          usage=$("$r" 2>&1 || true)
+          if ! grep -q "regindex sync" <<<"$usage"; then
+            echo "::error::vars.COMMANDER_REF ($REF) has no 'regindex sync': set it to a Commander tag that ships it (v0.0.38+)"
+            exit 1
+          fi
+          out="$RUNNER_TEMP/out"
+          mkdir -p "$out"
+          new=()
+          if [ "$ALLOW_NEW" = true ]; then new=(--allow-new); fi
+          "$r" sync --plugins registry/plugins --release "$TAG" --assets "$RUNNER_TEMP/assets.txt" "${new[@]}" | tee "$out/summary.txt"
+          cd registry
+          git add -A plugins
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --cached --binary > "$out/sync.patch"
+          git diff --cached --stat
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.run.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sync
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+          retention-days: 1
+
+  commit:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: sync
+          path: ${{ runner.temp }}/sync
+      - name: commit and push to main
+        id: push
+        run: |
+          set -euo pipefail
+          s="$RUNNER_TEMP/sync"
+          # Applies on top of the current main; a conflicting change there fails here.
+          git apply --index "$s/sync.patch"
+          if git diff --cached --name-only | grep -vE '^plugins/[a-z0-9_-]+\.(toml|md)$'; then
+            echo "::error::the sync patch touches files outside plugins/*.toml|md"
+            exit 1
+          fi
+          # Only added/modified regular files: the summary may list only `create mode 100644`
+          # (no delete, rename, copy, mode change, symlink 120000, executable 100755).
+          if git diff --cached --summary | grep -vE '^ create mode 100644 plugins/'; then
+            echo "::error::the sync patch deletes, renames or changes the mode of a file"
+            exit 1
+          fi
+          # What the owner approves in the publish run: shown on the run's summary page.
+          {
+            echo "## Registry sync"
+            echo '```'
+            cat "$s/summary.txt"
+            echo
+            git diff --cached --stat
+            echo '```'
+            if grep -q "NEW PLUGIN" "$s/summary.txt"; then
+              echo "**NEW PLUGIN (official=true)**: review its plugins/<id>.toml and .md before approving publish."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          { head -n 1 "$s/summary.txt"; echo; tail -n +2 "$s/summary.txt"; } > "$s/msg.txt"
+          git commit -q -F "$s/msg.txt"
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # The same publish job as a push to main (check, build, sign, deploy): it still waits for
+  # the owner's approval in the protected `publish` environment. It publishes main (not the
+  # sync commit), so an approval that comes late never deploys an older state than main.
+  publish:
+    needs: commit
+    if: needs.commit.outputs.sha != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/index.yml
+    with:
+      ref: main
+    secrets:
+      SOURCE_TOKEN: ${{ secrets.SOURCE_TOKEN }}
