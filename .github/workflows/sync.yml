@@ -16,8 +16,8 @@
 # and are validated; the job that builds/runs regindex has read-only contents; only the
 # `commit` job (which runs no downloaded or built code: git apply of a patch limited to new or
 # changed regular plugins/*.toml|md files) can push; every action is pinned to a full commit
-# SHA. Commits made with GITHUB_TOKEN trigger no workflow, so the publish is chained here
-# (index.yml via workflow_call, publishing main).
+# SHA. Commits made with GITHUB_TOKEN trigger no workflow, so the publish job dispatches
+# index.yml on main (workflow_dispatch is allowed from GITHUB_TOKEN).
 name: sync
 
 on:
@@ -195,18 +195,19 @@ jobs:
           git push origin HEAD:main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-  # The same publish job as a push to main (check, build, sign, deploy): it still waits for
-  # the owner's approval in the protected `publish` environment. It publishes main (not the
-  # sync commit), so an approval that comes late never deploys an older state than main.
+  # Starts index.yml as its own run on main (check, build, sign, deploy; it still waits for
+  # the owner's approval in the protected `publish` environment). Not workflow_call: called
+  # that way the job got no `publish` environment secret (empty signing key, publish failed).
+  # workflow_dispatch is the one event a GITHUB_TOKEN may start. It publishes main, so an
+  # approval that comes late never deploys an older state than main.
   publish:
     needs: commit
     if: needs.commit.outputs.sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/index.yml
-    with:
-      ref: main
-    secrets:
-      SOURCE_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+      actions: write
+    steps:
+      - run: gh workflow run index.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
