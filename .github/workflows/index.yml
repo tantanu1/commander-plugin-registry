@@ -76,7 +76,7 @@ jobs:
     # exists nowhere else.
     environment:
       name: publish
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     permissions:
       contents: read
       pages: write
@@ -114,5 +114,14 @@ jobs:
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: site
+      # deploy-pages sometimes fails right after the upload ("No artifacts named github-pages
+      # were found": GitHub's artifact API lags). Retry once after a pause instead of making the
+      # owner re-approve the whole run.
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
