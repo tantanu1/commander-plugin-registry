@@ -68,3 +68,34 @@ size = 167455
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.47/system-0.2.0-x86_64-pc-windows-msvc.zip"
 sha256 = "e8931e59c903f71c833acdd3d89b24372767cf672bf7825371d6bc536e1d406f"
 size = 174460
+
+[[versions]]
+version = "0.2.1"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/system-0.2.1-x86_64-unknown-linux-gnu.zip"
+sha256 = "e77e23840d0354a48a3a972fc03d1554df8b50460dab4b2d478d108669ed0153"
+size = 231773
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/system-0.2.1-aarch64-apple-darwin.zip"
+sha256 = "1c6a03b6f40296f6312ccbf4f9e961ab6bf6ad3d0f5621c297ad2098e044cb24"
+size = 210566
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/system-0.2.1-x86_64-apple-darwin.zip"
+sha256 = "7064bf10262e86f8c1cfd1109ace62b2cc257f900f247a20e8e754bff4aeb525"
+size = 224017
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/system-0.2.1-aarch64-pc-windows-msvc.zip"
+sha256 = "3ac216e05748487ddf222c713a0d86886b894daeb84a70b1614c3e7eed30d509"
+size = 167482
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/system-0.2.1-x86_64-pc-windows-msvc.zip"
+sha256 = "a47bc30e7242a055fc56334a90e639d84ca6996305d7b948cf4984e8ee17d45a"
+size = 174490

@@ -37,3 +37,34 @@ size = 182336
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.37/adb-0.1.0-x86_64-pc-windows-msvc.zip"
 sha256 = "dca35a7d6c4cccead3d8afd7ffacb8f2e6471b09b01bdb0bc943b1fecccf8a88"
 size = 191063
+
+[[versions]]
+version = "0.1.1"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/adb-0.1.1-x86_64-unknown-linux-gnu.zip"
+sha256 = "353ffaeac26a9bcdec23200853ebbdc5872283ae31fa0f87ea4687dfe559fd10"
+size = 248161
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/adb-0.1.1-aarch64-apple-darwin.zip"
+sha256 = "4ce5230968cb2b3d2ffac982284f620f00f41716de05a37c8ea735d984c4f149"
+size = 226688
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/adb-0.1.1-x86_64-apple-darwin.zip"
+sha256 = "37c52a4e74ae70c8b3e52bfb99f39440d4349098a614af8d2b48c49ec876ac39"
+size = 239257
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/adb-0.1.1-aarch64-pc-windows-msvc.zip"
+sha256 = "6cdaa06a31b5acbccca793d9327eac6aa51395a5b3b0313fb4da9f7a8d9dd41f"
+size = 183089
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/adb-0.1.1-x86_64-pc-windows-msvc.zip"
+sha256 = "9fbd74ab01aa5f284bfa5cf41b7917b721634465207f04898624bca62b6e2327"
+size = 191836
