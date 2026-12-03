@@ -1,0 +1,24 @@
+# sha256/size written by regindex fill
+id = "videopreview"
+name = "Video preview (libVLC)"
+description = "Plays video and audio files in the **Lister (F3)** and the **quick view (Ctrl+Q)** with minimal controls. It uses libVLC, the playback engine of the VLC media player from VideoLAN; a copy of libVLC 3...."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.49"
+abi = 1
+yanked = false
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.49/videopreview-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "f1492e33b323149beaffd4ca3d9138df286e96a78328234b37c641ea63b6a1e5"
+size = 13887646
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.49/videopreview-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "0a14245aacf0dd070e4e7a250f462c7f5000c952b5a4ffda322580f1423429da"
+size = 15330174
