@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "proxmox"
+name = "Proxmox VE"
+description = "Browse your Proxmox VE servers like a local folder: the files **inside** your running VMs and containers (view, copy in and out, edit, rename, create folders, delete), plus the ISOs, container templat..."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.54"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/proxmox-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "0624892996279ea8525a3abb21443f002818a61d11736ba4074148ff8654d23e"
+size = 1446360
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/proxmox-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "7a13aeccbcc9b90bac7ff72410119a5961d18fdffb0ea1aaebbff93ba3c8cc3f"
+size = 1281660
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/proxmox-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "78b2bd5398320d61f4b546d318eaef789302fd6c74f8c11447e325be02211c10"
+size = 1380629
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/proxmox-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "9c6906357d9dead2af460f19cf318c41bc4eeca4297b415c9c6640da252bf6ac"
+size = 1286470
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/proxmox-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "4e8d0bb0ebf82768090c0db2965e8fdd0b6a75bd60f913c306cdb614ed66040e"
+size = 1367119

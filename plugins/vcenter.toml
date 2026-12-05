@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "vcenter"
+name = "VMware vCenter"
+description = "Browse your vCenter servers (or a standalone ESXi host) like a local folder: every datastore (ISOs, VM folders, virtual disks), each VM's own files, and the files **inside** running VMs through VMware..."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.54"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/vcenter-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "aefda9b46496cd79bd19f4640fd517cc5b98ff13ec445504415598b7803125d4"
+size = 1363580
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/vcenter-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "91e524f89291e6535cd7ebcb69dee3748bce061dd5d738089ec271cc51aeb52c"
+size = 1216630
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/vcenter-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "e5ece992026b98e68fb3fba1d6688ac5f3e9099cbe6f0e4cc68d06107701905f"
+size = 1301540
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/vcenter-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "633224e4d58378c8b9e3f025ccc4c7b6732bea9c5a598cd214a4679fe1bc0dc6"
+size = 1190220
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.54/vcenter-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "f39e621894456e714f84363a2e01f5441a769a69c8e2a6505e0cbabddeace75a"
+size = 1261984
