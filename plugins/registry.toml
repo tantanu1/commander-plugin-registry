@@ -38,3 +38,19 @@ size = 140319
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.48/registry-0.1.1-x86_64-pc-windows-msvc.zip"
 sha256 = "7b5e83d9491519c7a1365b9b6734d0fc754fa9047f3abc413ac60358e8b4c58e"
 size = 145335
+
+[[versions]]
+version = "0.1.2"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.55/registry-0.1.2-aarch64-pc-windows-msvc.zip"
+sha256 = "de22f4dc4655f95d174a932d0c9f2a7c5694beed24ed5f2d517b7ab2f66cbc9a"
+size = 140727
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.55/registry-0.1.2-x86_64-pc-windows-msvc.zip"
+sha256 = "0b123e0ae018bfa83a50858a1ee4c3d912928a0be1a04819e9a24657f9b4bf03"
+size = 145699
