@@ -161,3 +161,34 @@ size = 937499
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.55/smb-0.1.5-x86_64-pc-windows-msvc.zip"
 sha256 = "7e8ebcb5ed97b9402897ff3f05250270d0f14dfde518055f3f62e46763e9ed32"
 size = 994521
+
+[[versions]]
+version = "0.1.6"
+min_host = "0.0.21"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/smb-0.1.6-x86_64-unknown-linux-gnu.zip"
+sha256 = "f1691185abbfd97cac40f5370eae4dbde6dfdcccabb86dbc0d523f983fd77899"
+size = 1065419
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/smb-0.1.6-aarch64-apple-darwin.zip"
+sha256 = "6691cc607d4f813bdefce8a88b13b6dc46adb221a16a4ba2ce91c9a768a645c9"
+size = 951607
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/smb-0.1.6-x86_64-apple-darwin.zip"
+sha256 = "9243b8be387c81d4c7b60e64601f2e29c21a7648d0feb88c777ad8f062d132d7"
+size = 1048888
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/smb-0.1.6-aarch64-pc-windows-msvc.zip"
+sha256 = "3e7598cdef2d3834a7c6cc7bd8ca75d800a7c8e4ef4b116013389e9f28720b1b"
+size = 1012577
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/smb-0.1.6-x86_64-pc-windows-msvc.zip"
+sha256 = "7a7c41b4ba30ae6c2a078b4a6809a3e79dfa01ebc3b837b1160ef9e98e85f2d4"
+size = 1070323

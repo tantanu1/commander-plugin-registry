@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "pdfview"
+name = "PDF viewer"
+description = "Shows the pages of PDF files in the **Lister (F3)** and the **quick view (Ctrl+Q)**. Pages are drawn by hayro, a PDF renderer written in Rust that is compiled into the plugin: nothing else to install...."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.56"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/pdfview-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "e32342e0b578af94ed849fe572b55df9709adf8c896528eff5521608721b0350"
+size = 2934777
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/pdfview-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "c0da2a61c672273e957205dceedaec0619c76257aa2e890c34402377e7be15f9"
+size = 2428083
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/pdfview-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "bdaa67cb4f2edeed9bcdb545c1e7a7dcbbdd83a003e8d9f410dedd63598050b8"
+size = 2828964
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/pdfview-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "9e0a7d0cdfd245b2afe7fe07d93fcd779b6c3cd1735be97c313c19db449fffce"
+size = 2350014
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/pdfview-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "839f2b72ee7d0369cbbf00a3bc178caf1b13569b541b2bdc0e87460122c662dc"
+size = 2791254
