@@ -22,3 +22,19 @@ size = 13887646
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.49/videopreview-0.1.0-x86_64-pc-windows-msvc.zip"
 sha256 = "0a14245aacf0dd070e4e7a250f462c7f5000c952b5a4ffda322580f1423429da"
 size = 15330174
+
+[[versions]]
+version = "0.1.1"
+min_host = "0.0.49"
+abi = 1
+yanked = false
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.57/videopreview-0.1.1-aarch64-pc-windows-msvc.zip"
+sha256 = "cba6da50f9e278288fef3712041e54c3d02f8fa6836c701aa338e8c138ce65d1"
+size = 13906394
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.57/videopreview-0.1.1-x86_64-pc-windows-msvc.zip"
+sha256 = "a6e56fd1c249b7cde298b9da7d3ae9bafa23c4f532e9f811ceb0659485bf4d6c"
+size = 15349876
