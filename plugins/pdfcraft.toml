@@ -37,3 +37,34 @@ size = 49056
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/pdfcraft-0.1.0-x86_64-pc-windows-msvc.zip"
 sha256 = "ca7bd83a953390a667bed3a7ff5163d0983c1aebe46f5d1114c0f43198716f04"
 size = 49056
+
+[[versions]]
+version = "0.1.1"
+min_host = "0.0.59"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.60/pdfcraft-0.1.1-x86_64-unknown-linux-gnu.zip"
+sha256 = "cf1b6e73aa49dd2b0d380dd56d1e9931ffd96fd8b0894a762b00366525acf553"
+size = 110932105
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.60/pdfcraft-0.1.1-aarch64-apple-darwin.zip"
+sha256 = "13fa418b5b7e040798a777433378ba3c2456cdc3fad3a6a899204a88c9020395"
+size = 50596
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.60/pdfcraft-0.1.1-x86_64-apple-darwin.zip"
+sha256 = "e2674b0b9ea6bc1c1aaf9ccb8ffae5f6a4fb1d68f54076c763545e766843ca35"
+size = 50596
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.60/pdfcraft-0.1.1-aarch64-pc-windows-msvc.zip"
+sha256 = "84ad652fed4f1f8173c0e5f66870b9d1570cd8f51c7a339dfecb445b33710736"
+size = 101319741
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.60/pdfcraft-0.1.1-x86_64-pc-windows-msvc.zip"
+sha256 = "ca5606efafb4d104cb039c00bd150802cd6286a9e9445e114eedab54bc1eb61d"
+size = 107158091
