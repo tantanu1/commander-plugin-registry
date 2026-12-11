@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "pdfcraft"
+name = "PdfCraft editor"
+description = "**F4 (Edit)** on a `.pdf` file opens it in [PdfCraft](https://github.com/storytold/pdfcraft), a free PDF editor written in Rust. The plugin has no code of its own: it only tells Commander where PdfCra..."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.59"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/pdfcraft-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "3c2e2ff117ce2a4ef9a21bf36701a9d88971458333ed6d9754cc2358524f3a8d"
+size = 49923
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/pdfcraft-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "0af8ce492fe45719c76893587324a04d26e33a0fbba944c84817470e06289121"
+size = 49923
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/pdfcraft-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "901a85cdb5c8ab50a17896e03aa0eec49a5283c72ca52be342d159c425eca47d"
+size = 49923
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/pdfcraft-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "261f20f0d0405fd19349808710983fc06affd2660bfc49cc6ca6fb27a13d0343"
+size = 49056
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/pdfcraft-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "ca7bd83a953390a667bed3a7ff5163d0983c1aebe46f5d1114c0f43198716f04"
+size = 49056

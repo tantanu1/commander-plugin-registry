@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "onedrive"
+name = "OneDrive"
+description = "Your OneDrive (personal, work or school) as a drive in Commander: `onedrive://<account>/path`. Shows a `onedrive` drive in the drive bar and Alt+F1/F2. Windows, Linux and macOS, Commander 0.0.55 or ne..."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.59"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/onedrive-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "408de4e8ea1729633edc24ce86a84796a7b07b96e8a56806037b24c71037eab2"
+size = 1337804
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/onedrive-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "3aff183b5dd8003b8acab87899245fbd4750c068633f856e26ab63d7062207db"
+size = 1183874
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/onedrive-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "bb1513a83d2935170bfa06a45b454587169342efbbf7d0f6579bb346cf3ef0f6"
+size = 1275931
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/onedrive-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "5481ad06195a27bef9a52031c63b1c5b5cba56a15da9e74a752ab16b15c2a711"
+size = 1173117
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.59/onedrive-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "e85c067aac1ba3902925ccfdf62f9782becd0936b46ea16c524e1fa0de99589d"
+size = 1244737
