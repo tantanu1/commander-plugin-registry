@@ -1,73 +1,120 @@
-# commander-plugin-registry
+<p align="center"><img src="https://raw.githubusercontent.com/tantanu1/public-commander/main/docs/logo.svg" width="96" alt="Commander logo"></p>
 
-The plugin registry of [Commander](https://github.com/tantanu1/public-commander): a signed static
-index that Commander reads in Options > Plugins > Browse registry. No server: CI builds
-`index.toml` from `plugins/`, signs it (Ed25519) and publishes it on GitHub Pages:
+<h1 align="center">Commander plugin registry</h1>
 
-- index: `https://tantanu1.github.io/commander-plugin-registry/index.toml`
-- signature: `https://tantanu1.github.io/commander-plugin-registry/index.toml.sig` (hex, one line per key)
+<p align="center">
+The signed plugin index behind <b>Options &gt; Plugins &gt; Browse registry</b> in
+<a href="https://github.com/tantanu1/public-commander">Commander</a>, the two-panel file manager for Windows, Linux and macOS.
+</p>
 
-Commander verifies the signature with the public key built into the app before it shows anything.
-The official plugins' source code is at [tantanu1/commander-plugins](https://github.com/tantanu1/commander-plugins)
-(MIT); their binaries are built by that repo's release CI
-([releases](https://github.com/tantanu1/commander-plugins/releases): one zip per plugin per target,
-which is what the registry urls point at).
+<p align="center">
+<a href="https://github.com/tantanu1/commander-plugin-registry/actions/workflows/index.yml"><img alt="Index build" src="https://img.shields.io/github/actions/workflow/status/tantanu1/commander-plugin-registry/index.yml?branch=main&style=for-the-badge&label=index"></a>
+<a href="https://github.com/tantanu1/commander-plugin-registry/tree/main/plugins"><img alt="Plugins listed" src="https://img.shields.io/github/directory-file-count/tantanu1/commander-plugin-registry/plugins?type=file&extension=toml&style=for-the-badge&label=plugins&color=2563C8"></a>
+<img alt="Signed with Ed25519" src="https://img.shields.io/badge/signed-Ed25519-57AB5A?style=for-the-badge">
+<img alt="No server: GitHub Pages" src="https://img.shields.io/badge/hosting-GitHub%20Pages-8FA6D6?style=for-the-badge">
+</p>
+
+<h3 align="center">
+<a href="#plugins">Plugins</a>
+&nbsp;·&nbsp; <a href="#how-it-works">How it works</a>
+&nbsp;·&nbsp; <a href="#list-your-plugin">List your plugin</a>
+&nbsp;·&nbsp; <a href="#plugin-file-schema">Schema</a>
+&nbsp;·&nbsp; <a href="#run-your-own-registry">Run your own</a>
+</h3>
+
+<p align="center"><img src="https://raw.githubusercontent.com/tantanu1/public-commander/main/docs/screens/plugins-options.png" width="85%" alt="Commander Options > Plugins: installed plugins with Browse registry and Update buttons"></p>
+
+## What this is
+
+A static, signed list of Commander plugins. There is no server and no account: this repo holds
+one small file per plugin, CI turns them into a single `index.toml`, signs it and publishes it on
+GitHub Pages. Commander downloads the index, checks the signature with a public key built into
+the app, and only then shows the list.
+
+| | |
+|---|---|
+| Index | `https://tantanu1.github.io/commander-plugin-registry/index.toml` |
+| Signature | `https://tantanu1.github.io/commander-plugin-registry/index.toml.sig` (Ed25519, hex, one line per key) |
+| Official plugin source (MIT) | [tantanu1/commander-plugins](https://github.com/tantanu1/commander-plugins) |
+| Official plugin binaries | [commander-plugins releases](https://github.com/tantanu1/commander-plugins/releases): one zip per plugin per target |
+
+**Just want a plugin?** You do not need this repo. In Commander open
+**Options > Plugins > Browse registry**, pick a plugin and press Install.
+
+## Plugins
+
+Click a plugin for its full doc (setup, usage, config keys, limitations).
+
+| Plugin | What it does |
+|---|---|
+| [Amazon S3 / S3-compatible](plugins/s3.md) | S3 buckets (AWS, MinIO, R2, ...) as a drive: `s3://bucket/path` |
+| [FTP](plugins/ftp.md) | Browse and copy files on FTP servers like a local folder |
+| [FTPS (explicit TLS)](plugins/ftps.md) | FTP over explicit TLS |
+| [SFTP](plugins/sftp.md) | SSH file transfer with host key checks |
+| [SMB](plugins/smb.md) | SMB 2/3 client (Windows shares, Samba, NAS) for Linux, macOS and Windows |
+| [OneDrive](plugins/onedrive.md) | Your OneDrive (personal, work or school) as a drive |
+| [VMware VMs](plugins/vmware-vms-disk.md) | Files of running VMware Workstation / Player / Fusion VMs |
+| [VMware vCenter](plugins/vcenter.md) | Datastores, VM files and the files inside running VMs on vCenter / ESXi |
+| [Proxmox VE](plugins/proxmox.md) | Files inside running VMs and containers, plus ISOs, templates and backups |
+| [Docker containers](plugins/docker.md) | Files inside running containers, no volume or copy needed |
+| [WSL](plugins/wsl.md) | Files of your WSL Linux distros (Windows only) |
+| [Android (ADB)](plugins/adb.md) | Files on connected Android devices through adb |
+| [System](plugins/system.md) | Processes, services and installed programs as folders |
+| [Windows Registry](plugins/registry.md) | The Registry as folders (keys) and text files (values) (Windows only) |
+| [7-Zip archives](plugins/sevenzip.md) | rar, iso, cab, 7z and encrypted archives as folders, through your installed 7-Zip |
+| [PDF viewer](plugins/pdfview.md) | PDF pages in the Lister (F3) and quick view (Ctrl+Q) |
+| [PdfCraft editor](plugins/pdfcraft.md) | F4 on a PDF opens it in PdfCraft, a free PDF editor |
+| [Video preview (libVLC)](plugins/videopreview.md) | Video and audio in the Lister (F3) and quick view (Ctrl+Q) |
+
+The exact list, with every version and download, is the [plugins/](plugins) folder.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Plugin release<br>zip per target] --> B[plugins/&lt;id&gt;.toml<br>url + sha256 + size]
+    B --> C[CI: validate<br>downloads and checks every zip]
+    C --> D[CI: build index.toml<br>sign with Ed25519]
+    D --> E[GitHub Pages]
+    E --> F[Commander<br>verifies signature,<br>then sha256 of each download]
+```
+
+- **Every download is pinned.** Each version lists its `url`, `sha256` and `size` per target.
+  Commander refuses a zip that does not match, so a changed release asset cannot be installed.
+- **Published versions never change.** An update is a new `[[versions]]` entry; a bad version is
+  marked `yanked` and is no longer offered.
+- **Publishing needs a human.** The signing key exists only in a protected CI environment, and the
+  repo owner approves every publish.
+- **Official vs community.** Plugins built by
+  [commander-plugins](https://github.com/tantanu1/commander-plugins) are marked official.
+  Everything else is a community plugin: Commander shows a "not reviewed" warning and asks once
+  more before installing.
 
 ```
 plugins/<id>.toml              one file per plugin (schema below)
-plugins/<id>.md                its doc (required): what it does, setup, usage, config keys, limitations
-.github/workflows/index.yml    PRs: validate. main: build, sign, publish to GitHub Pages
+plugins/<id>.md                its doc: what it does, setup, usage, config keys, limitations
+.github/workflows/index.yml    pull requests: validate. main: build, sign, publish to GitHub Pages
+.github/workflows/sync.yml     hourly: add new versions from the latest commander-plugins release
 ```
 
-**Want to list your plugin?** Open a PR adding `plugins/<id>.toml` and `plugins/<id>.md`
-(`official = false`). CI checks the schema, downloads every target and checks size, sha256 and the
-zip. Only the owner merges. Community plugins are shown with a "not reviewed" warning.
+## List your plugin
 
-## Owner setup (once)
+Wrote a plugin? ([Plugin developer guide](https://github.com/tantanu1/commander-plugins/blob/main/docs/PLUGIN-DEV.md),
+with examples in C, Rust and Python.)
 
-Nothing here holds a key yet; do these steps yourself (never let anyone else generate the key).
+1. Publish a zip per target as an `https` download that never changes (GitHub release assets are
+   recommended). The zip holds `<id>/plugin.toml`, the library for that target and `<id>/README.md`.
+2. Open a pull request that adds `plugins/<id>.toml` (with `official = false`) and
+   `plugins/<id>.md`.
+3. CI checks the schema, downloads every target and checks size, sha256 and the zip content.
+4. The owner reviews and merges; the next publish makes it show up in Commander.
 
-1. **Repo.** Create `tantanu1/commander-plugin-registry` (public) from this folder.
-   Ruleset on `main`: no force push, no deletion. **No "require a pull request" rule**: the
-   `sync` workflow pushes its commits straight to `main` (github-actions bot); the protected
-   `publish` environment (your approval) is the gate before anything reaches users.
-2. **Key pair**, on your own machine, from the Commander repo:
-   ```
-   cargo run --manifest-path tools/regindex/Cargo.toml -- keygen --out <private folder>
-   ```
-   It writes `registry-private.key` (hex) and prints the public key (hex + Rust array).
-   Never commit the private key (`.gitignore` has `*.key`).
-3. **Protected environment.** Settings > Environments > New environment `publish`: required
-   reviewer = you, deployment branches = `main` only. Add the environment secret
-   `REGISTRY_SIGNING_KEY` = the content of `registry-private.key` (only in this environment):
-   ```
-   gh secret set REGISTRY_SIGNING_KEY --env publish -R tantanu1/commander-plugin-registry < registry-private.key
-   ```
-   Then delete the file or keep it offline.
-4. **Repo secret and variables** (Settings > Secrets and variables > Actions):
-   - secret `SOURCE_TOKEN`: fine-grained token, read-only *Contents* on `tantanu1/commander`
-     (regindex lives in the private Commander source): `gh secret set SOURCE_TOKEN -R tantanu1/commander-plugin-registry`;
-   - variable `REGISTRY_PUBLIC_KEY` = the public key hex (the publish job verifies the signed
-     index with it): `gh variable set REGISTRY_PUBLIC_KEY -R tantanu1/commander-plugin-registry --body <hex>`;
-   - variable `COMMANDER_REF` = the Commander tag whose `tools/regindex` CI builds (e.g. `v0.0.32`).
-5. **Pages:** Settings > Pages > Build and deployment > Source = **GitHub Actions**.
-6. **Commander** (private repo), `core/src/registry.rs`: set
-   `DEFAULT_URL = "https://tantanu1.github.io/commander-plugin-registry/index.toml"` and put the
-   printed Rust array into one slot of `KEYS` (the other stays all-zero for a later rotation).
-   Release. Until then the built-in registry is off ("not configured").
-7. **Fill the official entries** once the release the URLs point at exists:
-   ```
-   cargo run --manifest-path tools/regindex/Cargo.toml -- fill --plugins <this repo>/plugins
-   cargo run --manifest-path tools/regindex/Cargo.toml -- check --plugins <this repo>/plugins
-   ```
-   `fill` downloads every target whose sha256 is the all-zero placeholder, checks the zip and
-   writes the real `sha256` and `size` (comments in that file are dropped). `check` must say OK.
-   Commit, PR, merge; approve the `publish` run. The first deploy creates the Pages site.
+To ship an update, open a pull request that adds a new `[[versions]]` entry. The highest version
+wins.
 
-The workflow's actions are pinned to full commit SHAs (checkout v4, rust-toolchain stable,
-upload-pages-artifact v3, deploy-pages v4). Update them on purpose (Dependabot/Renovate PRs).
+## Plugin file schema
 
-## Plugin file schema (`plugins/<id>.toml`)
+`plugins/<id>.toml`:
 
 ```toml
 id = "s3"                    # 1-64 of a-z 0-9 - _ ; must equal the file name and the zip folder
@@ -76,8 +123,7 @@ description = "..."
 author = "..."
 homepage = "https://..."     # optional, https only
 license = "MIT"
-official = true              # only with urls under https://github.com/tantanu1/commander-plugins/releases/download/
-                             # false = community: Commander warns and asks once more
+official = false             # true only for plugins released by tantanu1/commander-plugins
 
 [[versions]]
 version = "0.1.0"            # must equal plugin.toml `version` inside the zip
@@ -86,83 +132,48 @@ abi = 1                      # must equal plugin.toml `abi`
 yanked = false               # true: never offered; installed copies show "update recommended"
 
 [versions.targets.windows-x86_64]   # <windows|linux|macos>-<arch>
-url = "https://..."                 # https only; GitHub release assets recommended
+url = "https://..."                 # https only
 sha256 = "<64 lowercase hex>"
 size = 123456                       # bytes, at most 128 MiB
 ```
 
-Unknown keys are rejected (a typo such as `yank = true` must not silently do nothing).
+Unknown keys are rejected, so a typo such as `yank = true` cannot silently do nothing.
 
-**Doc:** every plugin needs `plugins/<id>.md` (UTF-8, not blank, at most 64 KiB): what it does,
-setup, how to use, config keys, limitations. regindex inlines it into the signed index (`doc`);
-Browse registry shows it when a row is clicked, and the install saves it as
-`<plugin folder>/README.md` (Options > Plugins > Doc). Never put `doc` in the `.toml`.
-One zip may hold several plugins (the official zip holds all of them); Commander installs only
-the chosen id (plus the plugin whose library it uses, e.g. ftps -> ftp).
+`plugins/<id>.md` is required (UTF-8, not blank, at most 64 KiB): what the plugin does, setup,
+how to use it, config keys, limitations. It is inlined into the signed index, shown in Browse
+registry when a row is clicked, and saved as the plugin's `README.md` on install. Never put
+`doc` in the `.toml`.
 
-## Automation: new plugin releases are synced (`.github/workflows/sync.yml`)
+Each zip holds exactly one plugin, plus the plugin whose library it uses, if any (the `ftps` zip
+also holds `ftp`).
 
-Every hour (or Actions > sync > Run workflow, optional tag) the `sync` workflow reads the latest
-[commander-plugins release](https://github.com/tantanu1/commander-plugins/releases) and runs
-`regindex sync`:
+## Run your own registry
 
-- each `<id>-<version>-<target>.zip` whose version is not listed yet is downloaded and checked
-  (one plugin, id/version/abi, library, size + digest as GitHub reports them); a `[[versions]]`
-  entry with its url/sha256/size per target is appended to `plugins/<id>.toml`;
-- `min_host` of a new version: `min_host` in the zip's plugin.toml if set, else the newest listed
-  version's, else (new plugin) the release's Commander version. Raise it by hand if a plugin
-  update needs a newer Commander;
-- existing versions are never changed (installs pin their sha256); nothing new = no commit;
-- **new plugin ids** are listed as official, so the hourly run refuses them (the run fails and
-  names them). Review, then Actions > sync > Run workflow with `allow_new` ticked: it creates
-  `plugins/<id>.toml` (name from its plugin.toml, description = first paragraph of its README,
-  author Commander, MIT, official) and `plugins/<id>.md` (its README).
+A company or a team can host a private registry with the same format and its own key. Users add
+it to Commander's `config.toml`:
 
-It commits to `main` (github-actions bot) and then runs the `publish` job of `index.yml`, which
-waits for your approval as always. The commit job's run summary shows what changed (new plugins
-marked **NEW PLUGIN (official=true)**): read it before approving. The publish job publishes
-`main`, so an older pending run never deploys over a newer state.
+```toml
+[[registries]]
+url = "https://plugins.example.com/index.toml"
+public_key = "<64 hex>"
+```
 
-- Several syncs (or pushes) waiting for approval queue up behind each other; approving the newest
-  is enough, older ones may be cancelled or rejected.
-- The hourly run only looks at the **latest** release. For an older tag, run it by hand with that
-  tag.
-- Plugin files it touches are rewritten by regindex (comments dropped, like `fill`).
-- `vars.COMMANDER_REF` must be a Commander tag whose regindex has `sync` (v0.0.38+).
+## Security
 
-Instant sync (optional): give the commander-plugins repo a secret `REGISTRY_SYNC_TOKEN`
-(fine-grained token, this repo only, *Actions: read and write*, nothing else); its release
-workflow then starts this repo's `sync` for the new tag right after publishing. Without it the
-hourly run picks the release up.
+- The index is signed with Ed25519 and verified in the app before anything is shown.
+- The signing key is stored only in the protected `publish` environment; each publish is
+  approved by the owner.
+- Pull requests are validated without running any code from the pull request: it is only read as
+  data.
+- Found a problem with a listed plugin or with the registry itself? Please
+  [open an issue](https://github.com/tantanu1/commander-plugin-registry/issues).
 
-## Managing
+## Maintaining
 
-- **Add / update a plugin:** PR editing `plugins/<id>.toml` (new `[[versions]]` entry, highest
-  version wins). CI `validate` downloads every target and checks size, sha256 and the zip.
-  A changed release asset fails CI and fails the install in Commander (sha256 is pinned).
-- **Official plugin updates:** a plugin code change bumps the plugin's `version` in its
-  `plugin.toml` (Commander repo); the next commander-plugins release (tag `vX.Y.Z` = Commander
-  version) builds `<id>-<version>-<target>.zip`. `sync` adds the `[[versions]]` entry (see Automation); by hand: add one pointing at those
-  zips (`https://github.com/tantanu1/commander-plugins/releases/download/vX.Y.Z/<id>-<version>-<target>.zip`)
-  and run `regindex fill`. Every url must be a zip with ONLY that plugin (plus the plugin holding
-  its library: ftps -> ftp); `regindex check` refuses bundles like `commander-plugins-*.zip`.
-  `vars.COMMANDER_REF` must be a Commander tag whose regindex knows this url prefix (v0.0.33+).
-- **Yank:** set `yanked = true` on the version; the next index stops offering it.
-- **Key rotation:** `regindex keygen` a new key; ship its public key in the free `KEYS` slot in a
-  Commander release; once users have that release, swap `REGISTRY_SIGNING_KEY` (and
-  `REGISTRY_PUBLIC_KEY`). During the overlap `regindex build --key old --key2 new` writes both
-  signatures and either key verifies.
-- **Company registry:** the same tooling with your own key; users add to `config.toml`:
-  ```toml
-  [[registries]]
-  url = "https://plugins.example.com/index.toml"
-  public_key = "<64 hex>"
-  ```
+Setup, automation, key rotation and the day-to-day steps are in [MAINTAINING.md](MAINTAINING.md).
 
-## Security notes
+## Related
 
-- The PR job runs on `pull_request_target` (fork PRs get no secrets otherwise, and the tool source
-  is private) but executes nothing from the PR: the workflow and regindex come from the base
-  branch / a pinned Commander tag, the PR checkout is only read as data. Do not add steps that run
-  scripts or builds from the `pr/` checkout.
-- The signing key is only in the `publish` environment, which needs your approval per run.
+- [Commander](https://github.com/tantanu1/public-commander): the app, downloads and docs.
+- [commander-plugins](https://github.com/tantanu1/commander-plugins): source of the official
+  plugins and the plugin SDK (MIT).
