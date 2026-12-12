@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "office"
+name = "Office viewer"
+description = "Shows Excel, Word and PowerPoint files in the **Lister (F3)** and the **quick view (Ctrl+Q)**, as pages. Viewing only. Written in Rust and compiled into the plugin: no Office, LibreOffice or anything ..."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.1"
+min_host = "0.0.61"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.61/office-0.1.1-x86_64-unknown-linux-gnu.zip"
+sha256 = "969040349f64a8647d287a63043d35ecb75ff53675e851fbaa64b0ee3cbed289"
+size = 1032641
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.61/office-0.1.1-aarch64-apple-darwin.zip"
+sha256 = "20de90b3b2dcb27bf9b5fc0e06cc88cc844a384581a04d896503b92259309ee9"
+size = 939048
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.61/office-0.1.1-x86_64-apple-darwin.zip"
+sha256 = "89ace48a613e7a4316c9b48429951813fb2c37d29171689a351879e5d75fe65b"
+size = 1005105
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.61/office-0.1.1-aarch64-pc-windows-msvc.zip"
+sha256 = "e018961ffe122acd9265924910f0861ab1e1f3f25fed2c7c435b8f980773c958"
+size = 886518
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.61/office-0.1.1-x86_64-pc-windows-msvc.zip"
+sha256 = "3e11b5906c042142105066432a773e089ef6b938a5cea3bde873440c407c59d0"
+size = 940220
