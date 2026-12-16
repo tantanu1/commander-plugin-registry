@@ -37,3 +37,34 @@ size = 2350014
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.56/pdfview-0.1.0-x86_64-pc-windows-msvc.zip"
 sha256 = "839f2b72ee7d0369cbbf00a3bc178caf1b13569b541b2bdc0e87460122c662dc"
 size = 2791254
+
+[[versions]]
+version = "0.1.1"
+min_host = "0.0.56"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/pdfview-0.1.1-x86_64-unknown-linux-gnu.zip"
+sha256 = "512e818cf3755d51c31368a44faa2ca78ed12fafb87761a389fce5b045821680"
+size = 2936344
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/pdfview-0.1.1-aarch64-apple-darwin.zip"
+sha256 = "f163a8fcb33368dfcae7db49cec76da30e34a7cc398199fc26d61edd8843332a"
+size = 2429332
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/pdfview-0.1.1-x86_64-apple-darwin.zip"
+sha256 = "14770120719bf950d97ef8ea5259f6d176f795489156a59a17afb3896bed7bba"
+size = 2830798
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/pdfview-0.1.1-aarch64-pc-windows-msvc.zip"
+sha256 = "07f1c4143aabfdbe251dc7a584a92ce7196baa67149518a6eb51813435b64fa1"
+size = 2352406
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/pdfview-0.1.1-x86_64-pc-windows-msvc.zip"
+sha256 = "8250a11dc5c84a8482cbaae1a21fb19e65fba15f7d7e30e5d203c194e5550079"
+size = 2794405

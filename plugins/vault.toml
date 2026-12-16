@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "vault"
+name = "Vault"
+description = "Encrypted folders you browse like any panel: **`vault://<name>`**. File names, sizes, the folder tree and contents are all encrypted on disk (XChaCha20-Poly1305, a random key per file); plaintext only..."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.62"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/vault-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "7261a1f0736f19272353f028186dd5bd9dea708d55f4676b7e8f00163c8b69fa"
+size = 568799
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/vault-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "575a1a2c5c688f54a070593dbaea5875ce8430c5b6166435d9e86ca75aa12aa2"
+size = 500960
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/vault-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "55ce7e4ca3c30bc7a737716bfd81ebcfd7af427c54196d5aa894aa8da4cb924c"
+size = 552125
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/vault-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "a1e2988663e1c60f1e200a8edeb2c4aa3d426403235e033140782d2f460ad53c"
+size = 466692
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/vault-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "f91c55afaf10da710f7bd074411592406487ba6f8a6959a4460d77f80373fc68"
+size = 516629
