@@ -1,10 +1,10 @@
-<p align="center"><img src="https://raw.githubusercontent.com/tantanu1/public-commander/main/docs/logo.svg" width="96" alt="Commander logo"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/tantanu1/top-commander/main/docs/logo.svg" width="96" alt="Commander logo"></p>
 
 <h1 align="center">Commander plugin registry</h1>
 
 <p align="center">
 The signed plugin index behind <b>Options &gt; Plugins &gt; Browse registry</b> in
-<a href="https://github.com/tantanu1/public-commander">Commander</a>, the two-panel file manager for Windows, Linux and macOS.
+<a href="https://github.com/tantanu1/top-commander">Commander</a>, the two-panel file manager for Windows, Linux and macOS.
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@ The signed plugin index behind <b>Options &gt; Plugins &gt; Browse registry</b> 
 &nbsp;·&nbsp; <a href="#run-your-own-registry">Run your own</a>
 </h3>
 
-<p align="center"><img src="https://raw.githubusercontent.com/tantanu1/public-commander/main/docs/screens/plugins-options.png" width="85%" alt="Commander Options > Plugins: installed plugins with Browse registry and Update buttons"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/tantanu1/top-commander/main/docs/screens/plugins-options.png" width="85%" alt="Commander Options > Plugins: installed plugins with Browse registry and Update buttons"></p>
 
 ## What this is
 
@@ -174,6 +174,6 @@ Setup, automation, key rotation and the day-to-day steps are in [MAINTAINING.md]
 
 ## Related
 
-- [Commander](https://github.com/tantanu1/public-commander): the app, downloads and docs.
+- [Commander](https://github.com/tantanu1/top-commander): the app, downloads and docs.
 - [commander-plugins](https://github.com/tantanu1/commander-plugins): source of the official
   plugins and the plugin SDK (MIT).
