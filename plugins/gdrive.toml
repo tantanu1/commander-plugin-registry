@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "gdrive"
+name = "Google Drive"
+description = "Your Google Drive as a drive in Commander: `gdrive://<account>/path`. Sign in with your Google account in the browser. Shows a `gdrive` drive in the drive bar and Alt+F1/F2. Windows, Linux and macOS, ..."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.66"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.66/gdrive-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "ca401122a84ec6b2d27d1f16062f12431949bcdc5b1a64734864f682cbd4f225"
+size = 1380829
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.66/gdrive-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "9d5c8519434da4dd7da97114365f77deec303a3855b24f7a078c98f6b5f4304e"
+size = 1214119
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.66/gdrive-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "f1c50a51298294d2297d234bc4e1f4858e8b5e1ecb8df96ba597692dfd7d2fc4"
+size = 1341378
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.66/gdrive-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "a7e13b4d4809f816788b87f5a727426192646561623645c1b5bd76019339d26b"
+size = 1210365
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.66/gdrive-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "831e68f2261771ea5d514a0fdc8e6bf37cfa416dabcf2cba99544f37c8501992"
+size = 1286289
