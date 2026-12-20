@@ -161,3 +161,34 @@ size = 189955
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/docker-0.1.4-x86_64-pc-windows-msvc.zip"
 sha256 = "140a973b1d7d1198ca65baf27533e21836172c07d772c9a9b4feb4a252afe918"
 size = 198146
+
+[[versions]]
+version = "0.1.5"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/docker-0.1.5-x86_64-unknown-linux-gnu.zip"
+sha256 = "97d9d665b510c7183a64b5a87fb1e41286ada523a57d7e066e1d8f4120c690b5"
+size = 260608
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/docker-0.1.5-aarch64-apple-darwin.zip"
+sha256 = "9d08408e13b9317ac3cc72f6b206f8ed9bdfbc45313e906135a9ef029046f6b0"
+size = 241271
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/docker-0.1.5-x86_64-apple-darwin.zip"
+sha256 = "fdbc849e7cdf071ce552d656980599782da9fed9bdd76efb92b32d067c297100"
+size = 258911
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/docker-0.1.5-aarch64-pc-windows-msvc.zip"
+sha256 = "087b2f3e5df8ba14e0eb215f85be54e03a1830ecf35666f5fd3f4de83dac474d"
+size = 190192
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/docker-0.1.5-x86_64-pc-windows-msvc.zip"
+sha256 = "115553402ce1b87fc18dff84dfb20e6383d78aefaef3da4395101ecbb23e25e9"
+size = 198344

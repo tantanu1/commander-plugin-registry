@@ -99,3 +99,34 @@ size = 1201112
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/vcenter-0.1.2-x86_64-pc-windows-msvc.zip"
 sha256 = "3b239af48b73c0fc6db74bfa674b33b7480ae5e19b06765bd581d9b0e9f917c4"
 size = 1272782
+
+[[versions]]
+version = "0.1.3"
+min_host = "0.0.54"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/vcenter-0.1.3-x86_64-unknown-linux-gnu.zip"
+sha256 = "6666ce97ded8b33006cbff7f4f9e7fb41071bcde2320aedb9dd07990c7c027ec"
+size = 1376944
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/vcenter-0.1.3-aarch64-apple-darwin.zip"
+sha256 = "8ed21017a112f0aa8578b94854a25cc2214da4df3eb776a66508d685a82245df"
+size = 1225115
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/vcenter-0.1.3-x86_64-apple-darwin.zip"
+sha256 = "8a67dca838e0f6abba11efd23c0e4d70bd82045d8b5e79e7b0608bbc58f7b6b7"
+size = 1339714
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/vcenter-0.1.3-aarch64-pc-windows-msvc.zip"
+sha256 = "a66eb1012fe75dea84e5158203789a6753c55df5502f44f0b751daae9d85f8e3"
+size = 1202540
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/vcenter-0.1.3-x86_64-pc-windows-msvc.zip"
+sha256 = "eae68a834b5dfe65d5102256f8b0ca04677e743e186f5ba739fc3c78b31481e0"
+size = 1274404
