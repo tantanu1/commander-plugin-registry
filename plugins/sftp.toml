@@ -254,3 +254,34 @@ size = 1614757
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/sftp-0.2.7-x86_64-pc-windows-msvc.zip"
 sha256 = "0c024b425ab44879e4d2e53e772abaf878996cc5e4cae33d3e149425559f96ae"
 size = 1759778
+
+[[versions]]
+version = "0.2.8"
+min_host = "0.0.16"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/sftp-0.2.8-x86_64-unknown-linux-gnu.zip"
+sha256 = "59d6dbfb812d246f10b38fe43204738bcf210202063587a0a3171433aa18ca71"
+size = 1766860
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/sftp-0.2.8-aarch64-apple-darwin.zip"
+sha256 = "251b1c68423e36c263d7e5bd4abbdd8172a9eb98505c59f394b8f2d0e4597f94"
+size = 1521612
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/sftp-0.2.8-x86_64-apple-darwin.zip"
+sha256 = "0dcdcd47e47d45b7c92adb4552df21f28f51e847791127cd4593f7779cac9926"
+size = 1738048
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/sftp-0.2.8-aarch64-pc-windows-msvc.zip"
+sha256 = "b38f9fbcac88240cbd46aa7e9a7b4679508d6bfb96561e121a33c35ad4d6b5a8"
+size = 1615147
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/sftp-0.2.8-x86_64-pc-windows-msvc.zip"
+sha256 = "0c85aab99e8f157cb68ccebf872f5929c25c5a678a6312c8136fa868ed02bdce"
+size = 1760203

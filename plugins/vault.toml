@@ -68,3 +68,34 @@ size = 467467
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.63/vault-0.1.1-x86_64-pc-windows-msvc.zip"
 sha256 = "10914e5ced6404b9ec58992f243f8fcb06a6d585152ca32dc4a29dd7d724836b"
 size = 517077
+
+[[versions]]
+version = "0.1.2"
+min_host = "0.0.62"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/vault-0.1.2-x86_64-unknown-linux-gnu.zip"
+sha256 = "0b00ebb3e3d35f02d082fc0e315537506bd6e2f1eb7b1520034eb3876c0e4dd4"
+size = 569620
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/vault-0.1.2-aarch64-apple-darwin.zip"
+sha256 = "6867ee04f4daa67687150e136d0aa6deb71ed1449f4bbc65dfdb56a2617a21dd"
+size = 501803
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/vault-0.1.2-x86_64-apple-darwin.zip"
+sha256 = "ae721dfda0f71cddeb9f73f1ae32357a3076d32a89727d18e78c3140af364087"
+size = 566722
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/vault-0.1.2-aarch64-pc-windows-msvc.zip"
+sha256 = "972069770e83fc288280c638ad42cd50427cfc5d44cf69b9e936cf2b63bdf7b9"
+size = 467899
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/vault-0.1.2-x86_64-pc-windows-msvc.zip"
+sha256 = "2dd29c0ed220f3cfa951df0ed6a62b212402233991d0904ebed5eb9e2ae42881"
+size = 517380

@@ -68,3 +68,34 @@ size = 1210897
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.67/gdrive-0.1.1-x86_64-pc-windows-msvc.zip"
 sha256 = "1db16e8a080b7fb87e830d03d2342d2f74a2583510fbaee7ed19c88c734203ec"
 size = 1286782
+
+[[versions]]
+version = "0.1.2"
+min_host = "0.0.66"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gdrive-0.1.2-x86_64-unknown-linux-gnu.zip"
+sha256 = "fd3cc5e985b7a9a84495edca4f46c287e02d01cf667902f564d87b92d2740a4e"
+size = 1381671
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gdrive-0.1.2-aarch64-apple-darwin.zip"
+sha256 = "19ab122db335fe59d8b39ef06b83ab86c3cf420fd26a8e2dd8b45db263ffac8f"
+size = 1215111
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gdrive-0.1.2-x86_64-apple-darwin.zip"
+sha256 = "dc8545ce9cdef563b50600528d67b9cd8d9528b499d75c38d218d4a88a11120d"
+size = 1342504
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gdrive-0.1.2-aarch64-pc-windows-msvc.zip"
+sha256 = "86a2a56fb387b846fb48973c621558ecd0d949c5bd76fdfb2be0ad97db77bb9c"
+size = 1211823
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gdrive-0.1.2-x86_64-pc-windows-msvc.zip"
+sha256 = "03992562e404b73a80d4d5064a39f596c25bfa55ac7b0ab84531ef9609f97a5f"
+size = 1287155

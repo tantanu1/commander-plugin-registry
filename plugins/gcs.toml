@@ -1,0 +1,39 @@
+# sha256/size written by regindex fill
+id = "gcs"
+name = "Google Cloud Storage"
+description = "Browse Google Cloud Storage buckets like a folder: `gs://`. Also shows a `gs` drive in the drive bar and Alt+F1/F2. Uses the s3 plugin's library (installed with it): GCS is reached through its S3-comp..."
+author = "Commander"
+homepage = "https://github.com/tantanu1/commander-plugins"
+license = "MIT"
+official = true
+
+[[versions]]
+version = "0.1.0"
+min_host = "0.0.69"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gcs-0.1.0-x86_64-unknown-linux-gnu.zip"
+sha256 = "8241d79f651a678a8bb23b98415e429755742469e78ea136a6bc41557651b95e"
+size = 1394416
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gcs-0.1.0-aarch64-apple-darwin.zip"
+sha256 = "a8c435937563d1f5d00b6caaea066858fd7ee5dc5430221e862253c6fd00a71e"
+size = 1232892
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gcs-0.1.0-x86_64-apple-darwin.zip"
+sha256 = "ccebc386333632e3c045d8ed02461fd2dc72e3920c8266e68cbbc9906e56909e"
+size = 1356372
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gcs-0.1.0-aarch64-pc-windows-msvc.zip"
+sha256 = "0803d80bdccf1db0e9ac372e0399bbe9712e8a15dbb8311d3a2643d0a2be0198"
+size = 1228207
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/gcs-0.1.0-x86_64-pc-windows-msvc.zip"
+sha256 = "3c131a48c1096269bc857f00fc836d74f86e97fa463d753c13849cce53a60d96"
+size = 1306955
