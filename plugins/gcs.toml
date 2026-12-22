@@ -68,3 +68,34 @@ size = 1252231
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.70/gcs-0.1.1-x86_64-pc-windows-msvc.zip"
 sha256 = "8d2fb842646b1d4ba7ebe2b684fb5580b94ffb44449f34f1d3ed218f55abb827"
 size = 1334713
+
+[[versions]]
+version = "0.1.2"
+min_host = "0.0.69"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.71/gcs-0.1.2-x86_64-unknown-linux-gnu.zip"
+sha256 = "ce652a2f7640024b1574beb95002c14bbf9760e0a1185d7716e2ebbdf21884c6"
+size = 1489196
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.71/gcs-0.1.2-aarch64-apple-darwin.zip"
+sha256 = "93bae52165d413f7b04e13a2826ad77a845b3229a951541cc66c980d18717fca"
+size = 1317341
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.71/gcs-0.1.2-x86_64-apple-darwin.zip"
+sha256 = "25100b834475dac13307813d9612a8e62540982bce43ffb9ef9834eb51dfa2cc"
+size = 1449018
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.71/gcs-0.1.2-aarch64-pc-windows-msvc.zip"
+sha256 = "b447d7047a2806caf4339fb719d02e1aa3dd5dfbc9690f9b56a0e051ecccaba9"
+size = 1319709
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.71/gcs-0.1.2-x86_64-pc-windows-msvc.zip"
+sha256 = "a26c9bf5a57e46172f297f20d5b6b5394edede9459af633e8458d3443b3d39c2"
+size = 1406129
