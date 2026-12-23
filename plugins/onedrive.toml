@@ -161,3 +161,34 @@ size = 1197877
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/onedrive-0.1.4-x86_64-pc-windows-msvc.zip"
 sha256 = "05816065a10e4b26f060b2b21dccb55bc23a64fc6d7b8a2785537318bddac098"
 size = 1275833
+
+[[versions]]
+version = "0.1.5"
+min_host = "0.0.59"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/onedrive-0.1.5-x86_64-unknown-linux-gnu.zip"
+sha256 = "2b1d74f15860310abe2b91083b21df91057c9d1a81ea48305db9cd927ef7d880"
+size = 1361136
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/onedrive-0.1.5-aarch64-apple-darwin.zip"
+sha256 = "bb66bdd44ce0afbb209a84cac424aa27a1e56c978036e2be3681a38e4d4ea1b7"
+size = 1202989
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/onedrive-0.1.5-x86_64-apple-darwin.zip"
+sha256 = "c72739f871c7196127ca4554af94ea64e4449de479500300dfda3a16dba6e08f"
+size = 1325257
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/onedrive-0.1.5-aarch64-pc-windows-msvc.zip"
+sha256 = "4350f9f81bc7dc78a123fd58342118a972a6087802d8e9961d60035a0b22b4bc"
+size = 1201197
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/onedrive-0.1.5-x86_64-pc-windows-msvc.zip"
+sha256 = "c8936ffdc7aabc8bb16a2745f54f8130bacef540d96a315e789939e5dfe03870"
+size = 1279349

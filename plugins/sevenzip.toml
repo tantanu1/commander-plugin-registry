@@ -192,3 +192,34 @@ size = 220831
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/sevenzip-0.1.6-x86_64-pc-windows-msvc.zip"
 sha256 = "7832ab49b8233ccd2a0e79ab0b65ca101a21eef7f2d14cae65ea280501198ddf"
 size = 233623
+
+[[versions]]
+version = "0.1.7"
+min_host = "0.0.16"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/sevenzip-0.1.7-x86_64-unknown-linux-gnu.zip"
+sha256 = "7c9c92609a80e7881b6a97ae5c37161e18a4be19b16c254038f87e9344f7cc7a"
+size = 290974
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/sevenzip-0.1.7-aarch64-apple-darwin.zip"
+sha256 = "b2edda15ff025cf7762348aa0b8f4c77db567f91cdbb1ba9f0d9c6833d55cad9"
+size = 266695
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/sevenzip-0.1.7-x86_64-apple-darwin.zip"
+sha256 = "09312bd81d2976868035e6f9a7d9d315933a36d8c157957aa0fbee6214f4cf5f"
+size = 288449
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/sevenzip-0.1.7-aarch64-pc-windows-msvc.zip"
+sha256 = "02fa823de9de793a37d6e462383d05a57a46788d52ca10f59a48edbe3eac41bc"
+size = 224027
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/sevenzip-0.1.7-x86_64-pc-windows-msvc.zip"
+sha256 = "084097aefd119948311a0cb650733635798fc3b5c5890560050ff70d9a0d520c"
+size = 237012

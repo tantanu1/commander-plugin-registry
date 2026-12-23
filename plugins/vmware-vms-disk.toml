@@ -192,3 +192,34 @@ size = 416290
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.69/vmware-vms-disk-0.2.5-x86_64-pc-windows-msvc.zip"
 sha256 = "63bbc34d57c472c2d80c328980a02e19a14518c898b674fb3891ad894dd238d8"
 size = 440000
+
+[[versions]]
+version = "0.2.6"
+min_host = "0.0.29"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/vmware-vms-disk-0.2.6-x86_64-unknown-linux-gnu.zip"
+sha256 = "7b15a878fddecc3272fde5022ec14139b5ecc6a77e17cb0043b72d09d87937ec"
+size = 485714
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/vmware-vms-disk-0.2.6-aarch64-apple-darwin.zip"
+sha256 = "d3a437fd2f536710410d639ec503ece7bb059dde9079245d7f9570dbb8ce1d22"
+size = 437838
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/vmware-vms-disk-0.2.6-x86_64-apple-darwin.zip"
+sha256 = "c9df16b4c05b939d152384baa33ef2d460431823868bf31cd38543221f863d56"
+size = 480512
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/vmware-vms-disk-0.2.6-aarch64-pc-windows-msvc.zip"
+sha256 = "44c6bf164067a404f1b5d3fb4ef9709ba66223259d78626a732b1e4b45f8efb9"
+size = 419510
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/vmware-vms-disk-0.2.6-x86_64-pc-windows-msvc.zip"
+sha256 = "7cab601d60c10da3902a33ba587d66aedd25fe4a1997f73a01ff553ac475782e"
+size = 443368
