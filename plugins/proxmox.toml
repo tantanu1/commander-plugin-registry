@@ -161,3 +161,34 @@ size = 1356561
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/proxmox-0.1.4-x86_64-pc-windows-msvc.zip"
 sha256 = "3374fdad0752ad6b740887ca827823ce414a25935734ca4d41128faaffe22755"
 size = 1441723
+
+[[versions]]
+version = "0.1.5"
+min_host = "0.0.54"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/proxmox-0.1.5-x86_64-unknown-linux-gnu.zip"
+sha256 = "73db9ae16745be60bf320a93e043e58401c2f1a85bad977e717feedff2f281fc"
+size = 1521630
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/proxmox-0.1.5-aarch64-apple-darwin.zip"
+sha256 = "a77972131c7e0fd9a33f15090e82a40976d9ff614fe00291a7280a574f443434"
+size = 1344237
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/proxmox-0.1.5-x86_64-apple-darwin.zip"
+sha256 = "a8c2895a2af78a68b6c2a10b0e07f6716fc7770e4a606a265b51df28a9081748"
+size = 1479489
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/proxmox-0.1.5-aarch64-pc-windows-msvc.zip"
+sha256 = "aacea941761eb42122aa2a9daef67d192802ff3db16ffd70fbfcccdbf3c4f4c8"
+size = 1356257
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/proxmox-0.1.5-x86_64-pc-windows-msvc.zip"
+sha256 = "e434738cb14bb04832bf7dfad9c08caef383cbbd753b68e553a9f60806e03ab7"
+size = 1441830

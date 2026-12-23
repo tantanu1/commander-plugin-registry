@@ -68,3 +68,34 @@ size = 886891
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.62/office-0.1.2-x86_64-pc-windows-msvc.zip"
 sha256 = "40e8faab1f376c58972b6d6c171ac133bc0a4b0cc556adbe41e80fe816db03c1"
 size = 940246
+
+[[versions]]
+version = "0.1.3"
+min_host = "0.0.61"
+abi = 1
+yanked = false
+
+[versions.targets.linux-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/office-0.1.3-x86_64-unknown-linux-gnu.zip"
+sha256 = "9cdf3da0befe81acea62119c1269570bdfe406a5eadf9950a649800246a0c5f5"
+size = 1036017
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/office-0.1.3-aarch64-apple-darwin.zip"
+sha256 = "8cf07856a0db01eb977336a387588cf148740e3bed17e6f99062385254530fb7"
+size = 938327
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/office-0.1.3-x86_64-apple-darwin.zip"
+sha256 = "481a17f89f5c2c36d1fc0e5328027f213db302e63a83a0e3ccf880a9bc979be8"
+size = 1028295
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/office-0.1.3-aarch64-pc-windows-msvc.zip"
+sha256 = "c4ff79b6c19eba9ff32b709339bb5096878323547c07aec4a8822df47af0db92"
+size = 890045
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/office-0.1.3-x86_64-pc-windows-msvc.zip"
+sha256 = "e87da385d96430c85d4d3dd85aa94377c102d4a9645953c3be0107026e0729bf"
+size = 943656
