@@ -90,3 +90,29 @@ size = 13911344
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.74/videopreview-0.1.3-x86_64-pc-windows-msvc.zip"
 sha256 = "5f0f1511fb741336a6ea0bd97e3551addc704830226fbf27e52944e5dfd20820"
 size = 15354968
+
+[[versions]]
+version = "0.1.4"
+min_host = "0.0.49"
+abi = 1
+yanked = false
+
+[versions.targets.macos-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.75/videopreview-0.1.4-aarch64-apple-darwin.zip"
+sha256 = "4313c326453b16b40d1b4cf497bcbb7a494c266af3d3828ec612811a470e7b72"
+size = 284620
+
+[versions.targets.macos-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.75/videopreview-0.1.4-x86_64-apple-darwin.zip"
+sha256 = "3af032bf4c8bd6f72c5e2e5116acff7ccc72686e41690ae24a38b73b79bffabd"
+size = 306637
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.75/videopreview-0.1.4-aarch64-pc-windows-msvc.zip"
+sha256 = "25213a4ca71d098050a7aa4c4832e0734f837fc5de70468e34e2222d71b590b0"
+size = 13912039
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.75/videopreview-0.1.4-x86_64-pc-windows-msvc.zip"
+sha256 = "1e9188d5b38b58dc14dce7b5811a6e68c95d667d983c9b5bff8391c404e5ea7c"
+size = 15355277
