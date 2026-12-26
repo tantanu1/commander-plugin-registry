@@ -102,3 +102,19 @@ size = 184252
 url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.73/wsl-0.1.5-x86_64-pc-windows-msvc.zip"
 sha256 = "223195a292ed75e46ea34989fbae0c2a24ea28b4840496d3885a1fc1c02a12b6"
 size = 191195
+
+[[versions]]
+version = "0.1.6"
+min_host = "0.0.37"
+abi = 1
+yanked = false
+
+[versions.targets.windows-aarch64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.78/wsl-0.1.6-aarch64-pc-windows-msvc.zip"
+sha256 = "212add9f52245f5a68fd61372fa30f7d6f0a491f50a3320b6d89453ce42fbd42"
+size = 184896
+
+[versions.targets.windows-x86_64]
+url = "https://github.com/tantanu1/commander-plugins/releases/download/v0.0.78/wsl-0.1.6-x86_64-pc-windows-msvc.zip"
+sha256 = "90d47abcb772db6cf1b4d3e04dab981d7d1bae631f498993ee43b7fbfa8c9d41"
+size = 193928
